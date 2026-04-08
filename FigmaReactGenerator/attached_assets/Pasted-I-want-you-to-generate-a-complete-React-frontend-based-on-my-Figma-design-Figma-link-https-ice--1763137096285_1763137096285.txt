@@ -1,0 +1,127 @@
+I want you to generate a complete React frontend based on my Figma design:
+
+Figma link: https://ice-slogan-02869053.figma.site
+
+This frontend must connect to a FastAPI backend that exposes:
+• HTTP endpoint: GET http://127.0.0.1:8000/
+• HTTP endpoint: GET http://127.0.0.1:8000/logs
+• WebSocket endpoint: ws://127.0.0.1:8000/ws
+
+============================
+🎨 FRONTEND REQUIREMENTS
+============================
+
+Use:
+• React + Vite (or Create React App)
+• TailwindCSS for styling (very important)
+• Modern React hooks (useState, useEffect, useRef)
+• React Router for navigation between pages
+• Axios for HTTP requests
+
+Pages needed (all styled according to my Figma):
+1. Home / Dashboard
+2. Live Detection Page (Webcam + Prediction UI)
+3. Logs Page (shows prediction logs from backend)
+4. Settings Page (optional if needed by design)
+
+All components must follow my Figma style:
+• spacing
+• color palette
+• typography
+• card style
+• navbar design
+• rounded corners
+• layout
+
+============================
+📷 WEBCAM REQUIREMENTS
+============================
+
+Implement a webcam feed using:
+• navigator.mediaDevices.getUserMedia({ video: true })
+• <video> element rendering live feed
+• Canvas extraction for frames
+
+Every 120ms:
+1. Capture a JPEG frame from the webcam
+2. Convert the frame to a Blob or ArrayBuffer
+3. Send it to backend via WebSocket
+
+============================
+🔌 WEBSOCKET REQUIREMENTS
+============================
+
+Create a WebSocket connection class or hook:
+• Connect to ws://127.0.0.1:8000/ws
+• Auto-reconnect logic
+• Heartbeat (ping/pong)
+• When receiving data from backend:
+  - Parse prediction JSON
+  - Update UI in real time
+
+Display backend prediction response in a UI card:
+{
+  "status": "ok",
+  "label": "A",
+  "confidence": 0.93
+}
+
+If status = "pending", show a loading animation.
+
+============================
+📁 COMPONENT STRUCTURE
+============================
+
+Generate a clean project structure:
+
+src/
+│── components/
+│     ├── Navbar.jsx
+│     ├── WebcamFeed.jsx
+│     ├── PredictionDisplay.jsx
+│     └── Loader.jsx
+│
+│── pages/
+│     ├── Home.jsx
+│     ├── LiveDetection.jsx
+│     ├── Logs.jsx
+│     └── Settings.jsx
+│
+│── hooks/
+│     └── useWebSocket.js
+│
+│── utils/
+│     ├── frameToBlob.js
+│     └── api.js (axios instance)
+│
+└── App.jsx
+└── main.jsx
+└── index.css
+
+============================
+🌐 API INTEGRATION
+============================
+
+Use axios to fetch:
+• GET / → display backend status
+• GET /logs → show prediction history in a table or cards
+
+Logs page must auto-refresh every 5 seconds.
+
+============================
+📦 OUTPUT I WANT
+============================
+
+Please generate:
+1. Full project code
+2. All components listed above
+3. All pages styled using Tailwind exactly like my Figma design
+4. WebSocket hook
+5. Webcam component
+6. Axios API wrapper
+7. App.jsx with routing
+8. Instructions on how to run the project
+   (npm install, npm run dev)
+
+Do NOT summarize — output all code.
+Generate complete React files that I can paste directly into Replit.
